@@ -7,8 +7,8 @@ if not data.raw.item["ic-container"] then return end
 
 local util = require("__FreightForwarding__.prototypes.data-util")
 
-local TANK_VOLUME = 2000
-local TANK_WEIGHT = 500 * 1000  -- 500 kg: two full tanks per rocket
+local TANK_VOLUME = 1000
+local TANK_WEIGHT = 500 * 1000  -- 500 kg: one tank per light rocket, two per normal rocket
 local TINT = {r = 1, g = 0.6, b = 0.25, a = 1}
 
 local container = data.raw.item["ic-container"]
@@ -126,7 +126,8 @@ end
 for _, fluid in pairs(fluids) do make_tank(fluid, effects) end
 
 local prerequisites = {}
-for _, tech in pairs{"fluid-handling", "ic-containerization-1"} do
+-- after tanker ships, so tanks don't replace them: they are for mixed cargo and for rockets
+for _, tech in pairs{"fluid-handling", "ic-containerization-1", "tank_ship"} do
   if data.raw.technology[tech] then prerequisites[#prerequisites + 1] = tech end
 end
 data:extend{{

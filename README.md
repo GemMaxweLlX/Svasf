@@ -30,11 +30,10 @@ Everything from classic mode, plus:
   fast and heavy cargo ships).
 * **Containers** — container tiers (refrigerated, light, cryo), tank containers for fluids (and cryo tanks whose
   contents boil off), container wear (damaged containers can be repaired or recycled), spoiled reefers.
-* **Sea infrastructure** — port cranes, offshore wind turbines, tidal generators, cable terminals, dredgers Mk2/Mk3
-  with a dredger planner, a dry dock that repairs and upgrades ships in place.
+* **Sea infrastructure** — port cranes, offshore wind turbines, tidal generators, dredgers Mk2/Mk3 with a dredger
+  planner. Power and fluids still can't cross the sea: islands are supplied by ships.
 * **The Long Caravan** — Space Age's endgame becomes interstellar freight contracts: choose contracts, meet
-  deadlines, build reputation, unlock caravan blueprints, catch the Great Caravan. A caravan exchange trades
-  containers of basic goods at drifting prices.
+  deadlines, build reputation, unlock caravan blueprints, catch the Great Caravan.
 * **Delivery permits** — some key technologies first need a container delivered to a research post on a planet.
 * **Logistics tools** — cargo sensor (unpacked contents of a stopped train or ship as signals), spoilage sensor,
   routes panel (every train and ship at a glance), freight statistics.

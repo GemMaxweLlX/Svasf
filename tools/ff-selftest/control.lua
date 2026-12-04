@@ -31,7 +31,7 @@ local function setup()
     local load = s.create_entity{name = "chemical-plant", position = {-23.5, 47.5}, force = force}
     load.set_recipe("ff-tank-load-petroleum-gas")
     load.insert{name = "ff-tank-container", count = 1}
-    load.insert_fluid{name = "petroleum-gas", amount = 2000}
+    load.insert_fluid{name = "petroleum-gas", amount = 1000}
     local unload = s.create_entity{name = "chemical-plant", position = {-16.5, 47.5}, force = force}
     unload.set_recipe("ff-tank-unload-petroleum-gas")
     unload.insert{name = "ff-tank-petroleum-gas", count = 1}
@@ -48,7 +48,7 @@ local function check()
   if storage.tank_load then
     local out = storage.tank_load.get_output_inventory()
     report(out.get_item_count("ff-tank-petroleum-gas") == 1, "tank containers: chemical plant fills a tank")
-    report(total(fl(storage.tank_unload)) >= 2000 or storage.tank_unload.get_output_inventory().get_item_count("ff-tank-container") >= 1,
+    report(total(fl(storage.tank_unload)) >= 1000 or storage.tank_unload.get_output_inventory().get_item_count("ff-tank-container") >= 1,
            "tank containers: chemical plant empties a tank", serpent.line(fl(storage.tank_unload)))
   end
 end

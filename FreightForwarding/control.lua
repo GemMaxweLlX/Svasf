@@ -35,10 +35,7 @@ handler.add_libraries {
   require "scripts.freight-contract",
   require "scripts.sea-power",
   require "scripts.cargo-sensor",
-  require "scripts.caravan-exchange",
   require "scripts.routes-panel",
-  require "scripts.dry-dock",
-  require "scripts.living-reefers",
   require "scripts.dredger-planner",
   require "scripts.delivery-permits",
 }

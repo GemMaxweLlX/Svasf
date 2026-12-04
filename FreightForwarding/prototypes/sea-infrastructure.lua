@@ -1,6 +1,5 @@
 -- Sea infrastructure (all games except classic mode). Runs in data-updates.
 --   * port crane: a big bulk inserter with long reach for loading ships from the quay (and back)
---   * cable terminal: a pole on the shore whose wires reach far across the sea, but only to other terminals
 --   * offshore wind turbine: power on water; output follows the wind (scripts/sea-power.lua)
 --   * tidal generator: power on shallow water; output follows the tide (scripts/sea-power.lua)
 -- Collision masks of the turbine and the tidal generator are set in data-final-fixes (like the offshore tank).
@@ -93,34 +92,6 @@ if long and bulk and data.raw.item["long-handed-inserter"] then
     {type = "item", name = "electric-engine-unit", amount = 4},
   })
   if r then add({crane, item_for("ff-port-crane", data.raw.item["long-handed-inserter"], tint, "-ff"), r}, "ff-port-crane") end
-end
-
----------------------------------------------------------------------------------------------------
--- Cable terminal
-
-local big_pole = data.raw["electric-pole"]["big-electric-pole"]
-if big_pole and data.raw.item["big-electric-pole"] then
-  local tint = {r = 0.45, g = 0.6, b = 1, a = 1}
-  local terminal = table.deepcopy(big_pole)
-  terminal.name = "ff-cable-terminal"
-  terminal.localised_name = {"entity-name.ff-cable-terminal"}
-  terminal.localised_description = {"entity-description.ff-cable-terminal"}
-  terminal.icons = tinted(big_pole, tint)
-  terminal.icon = nil
-  terminal.minable = {mining_time = 0.5, result = "ff-cable-terminal"}
-  terminal.maximum_wire_distance = 64  -- a wire only spans the shorter reach of the two poles: long only between terminals
-  terminal.supply_area_distance = 1
-  terminal.next_upgrade = nil
-  terminal.fast_replaceable_group = nil
-  terminal.surface_conditions = PLANET
-  tint_sprites(terminal.pictures, tint)
-  local r = recipe("ff-cable-terminal", {
-    {type = "item", name = "big-electric-pole", amount = 1},
-    {type = "item", name = "copper-cable", amount = 200},
-    {type = "item", name = "lead-plate", amount = 50},
-    {type = "item", name = "plastic-bar", amount = 20},
-  })
-  if r then add({terminal, item_for("ff-cable-terminal", data.raw.item["big-electric-pole"], tint, "-ff"), r}, "ff-cable-terminal") end
 end
 
 ---------------------------------------------------------------------------------------------------

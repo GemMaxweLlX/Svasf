@@ -107,8 +107,8 @@ Date: 7 November 2026
       forge ship, observatory ship) from reputation 3, bigger contracts with a bad reputation
     - Special orders: specific goods in light or cryo containers instead of consignments, double reward
     - Fulgora: lightning storms at night slow ships to half speed and can strike moving ships away from lightning rods
-    - Sea infrastructure (all games except classic mode): port crane (long-reach bulk inserter), cable terminal
-      (64-tile wires between terminals), offshore wind turbine (up to 1 MW with the wind), tidal generator (up to
+    - Sea infrastructure (all games except classic mode): port crane (long-reach bulk inserter), offshore
+      wind turbine (up to 1 MW with the wind), tidal generator (up to
       600 kW with the tide)
     - Ship scripts (lava, wetlands, icebreaker, storms) find ships through the train manager instead of searching
       whole surfaces
@@ -123,22 +123,17 @@ Date: 7 November 2026
   New features:
     - Dredger planner: a shortcut bar selection tool that plans dredging platform ghosts on every charted seamount or
       vent where one fits (alt-select: the best dredger researched)
-    - Living reefers (Space Age, map setting, off by default): reefers in trains and ships use 1 bioflux or
-      nutrients per 10 minutes from the same hold; hungry reefers slow spoilage 2 times instead of 5
     - Lava barge Mk2 (Space Age): twice the hold of a cargo ship, heat-shielded, 15% slower than the lava barge
     - Cryo tanks (Space Age): tank containers for Aquilo's fluids (ammonia, fluorine, lithium brine); cryogenic
       fluids boil off (half after 50 minutes, all after 100) unless re-cooled in a cryogenic plant
-    - Dry dock: repairs ships standing nearby with repair packs and swaps a ship to another type (e.g. fast or heavy
-      cargo ship) without unloading: cargo, fuel and schedule move over, the old ship goes into the dock
     - Cargo sensor: a combinator next to a train stop or port that outputs the unpacked contents of the containers in
       the stopped train or ship (tank containers as fluids), the number of containers and how full the cargo slots are
-    - Caravan exchange: a trading post that exchanges containers of basic goods at drifting prices (10% fee)
     - Great Caravan (Space Age): every few hours a giant contract with a unique permanent reward; caravan blueprints at
-      reputation 2, 4 and 6 (cheaper container, cheaper freight consignment, halved exchange fee)
+      reputation 2 and 4 (cheaper container, cheaper freight consignment)
     - Routes panel: a shortcut bar button listing all trains and ships with their state, station, time, fill and cargo
     - Tips and tricks for the extended mode features
-    - Tank containers (extended mode): 2000 units of any barrellable fluid in a container, filled and emptied in a
-      chemical plant; ships, trains and rockets carry them like any container
+    - Tank containers (extended mode, after tanker ships): 1000 units of any barrellable fluid in a container,
+      filled and emptied in a chemical plant; ships, trains and rockets carry them like any container
     - "Archipelago" scenario and map preset: a small starting island among many small islands, with a chain of goals
       and rewards from cargo ships to the rocket silo
   Compatibility:

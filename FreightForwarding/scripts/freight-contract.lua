@@ -52,8 +52,8 @@ local CONTRACT_TYPES = {
   end},
   -- The Great Caravan: every few hours (setting ff-contract-great-period) one giant ship joins the offers, with a big
   -- contract, a long deadline and a unique permanent reward; +3 reputation when fulfilled on time
-  great_hold = {size = 3, values = {10}, great = true, apply = function(force)
-    force.character_inventory_slots_bonus = force.character_inventory_slots_bonus + 10
+  great_hold = {size = 3, values = {20}, great = true, apply = function(force)
+    force.character_inventory_slots_bonus = force.character_inventory_slots_bonus + 20
   end},
   great_engines = {size = 3, values = {50}, great = true, apply = function(force)
     force.worker_robots_battery_modifier = force.worker_robots_battery_modifier + 0.5
@@ -74,11 +74,10 @@ local CONTRACT_TYPES = {
 local TYPE_ORDER = {"navigation", "survey", "archive", "cargo", "drones", "workshop", "flagship", "forge", "observatory", "msi", "great_hold", "great_engines", "great_labs"}
 local GREAT_TYPES = {"great_hold", "great_engines", "great_labs"}
 
--- Caravan blueprints: reaching a reputation grants a recipe or a perk for good (kept if the reputation drops later)
+-- Caravan blueprints: reaching a reputation grants a recipe for good (kept if the reputation drops later)
 local BLUEPRINTS = {
   {reputation = 2, recipe = "ff-caravan-ic-container"},  -- intermodal container from 6 steel instead of 8
   {reputation = 4, recipe = "ff-caravan-consignment"},   -- freight consignment for 3/4 of the goods
-  {reputation = 6, perk = "exchange-fee"},               -- caravan exchange fee halved
 }
 
 -- Reputation with the caravan: +1 for a contract fulfilled on time (+2 for a special order), -1 when late.
@@ -235,12 +234,7 @@ local function grant_blueprints(force, state)
     if (state.reputation or 0) >= blueprint.reputation and not state.blueprints[blueprint.reputation] then
       state.blueprints[blueprint.reputation] = true
       if blueprint.recipe and force.recipes[blueprint.recipe] then force.recipes[blueprint.recipe].enabled = true end
-      if blueprint.perk then
-        storage.ff_caravan_perks = storage.ff_caravan_perks or {}
-        storage.ff_caravan_perks[force.index] = storage.ff_caravan_perks[force.index] or {}
-        storage.ff_caravan_perks[force.index][blueprint.perk] = true
-      end
-      force.print({"ff-contract.blueprint", {"ff-blueprint." .. (blueprint.recipe or blueprint.perk)}})
+      force.print({"ff-contract.blueprint", {"ff-blueprint." .. blueprint.recipe}})
     end
   end
 end
@@ -384,7 +378,7 @@ local function build_contracts(player)
   add_text(frame, {"ff-gui.reputation", reputation, reputation >= REP_RARE and {"ff-gui.rare-open"} or {"ff-gui.rare-closed", REP_RARE}})
   for _, blueprint in pairs(BLUEPRINTS) do
     local got = state.blueprints and state.blueprints[blueprint.reputation]
-    add_text(frame, {got and "ff-gui.blueprint-got" or "ff-gui.blueprint-next", {"ff-blueprint." .. (blueprint.recipe or blueprint.perk)}, blueprint.reputation})
+    add_text(frame, {got and "ff-gui.blueprint-got" or "ff-gui.blueprint-next", {"ff-blueprint." .. blueprint.recipe}, blueprint.reputation})
   end
   if state.next_great then add_text(frame, {"ff-gui.great-next", format_time(math.max(0, state.next_great - game.tick))}) end
   if (state.completed or 0) > 0 then
