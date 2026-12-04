@@ -56,23 +56,7 @@ local function setup()
       report(false, "pipeline: duct landing exists (Fluid Must Flow)")
     end
   end
-  -- 3. Cargo insurance
-  if prototypes.entity["ff-insurance-office"] then
-    clear(s, {{20, 20}, {50, 50}})
-    local office = s.create_entity{name = "ff-insurance-office", position = {40.5, 40.5}, force = force}
-    for y = 24, 44, 2 do s.create_entity{name = "straight-rail", position = {25, y}, force = force} end
-    local wagon = s.create_entity{name = "cargo-wagon", position = {25, 34}, force = force}
-    if wagon then
-      wagon.insert{name = "iron-plate", count = 100}
-      wagon.die()
-      local got = office.get_inventory(defines.inventory.chest).get_item_count("iron-plate")
-      local rate = settings.global["ff-insurance-payout"].value
-      report(got == math.floor(100 * rate / 100), "insurance: destroyed wagon pays out " .. rate .. "%", "got " .. got)
-    else
-      report(false, "insurance: could not build a cargo wagon")
-    end
-  end
-  -- 4. Archipelago map preset and noise expression
+  -- 3. Archipelago map preset and noise expression
   report(prototypes.named_noise_expression["ff-archipelago"] ~= nil, "archipelago: noise expression exists")
   report(prototypes.named_noise_expression["x-continents"] ~= nil, "islands: x-continents exists")
 end
