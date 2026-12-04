@@ -30,9 +30,8 @@ Everything from classic mode, plus:
   fast and heavy cargo ships).
 * **Containers** — container tiers (refrigerated, light, cryo), tank containers for fluids (and cryo tanks whose
   contents boil off), container wear (damaged containers can be repaired or recycled), spoiled reefers.
-* **Sea infrastructure** — port cranes, offshore wind turbines, tidal generators, cable terminals, subsea power
-  cables, subsea pipelines (with big duct landings from Fluid Must Flow), dredgers Mk2/Mk3 with a dredger planner,
-  a dry dock that repairs and upgrades ships in place.
+* **Sea infrastructure** — port cranes, offshore wind turbines, tidal generators, cable terminals, dredgers Mk2/Mk3
+  with a dredger planner, a dry dock that repairs and upgrades ships in place.
 * **The Long Caravan** — Space Age's endgame becomes interstellar freight contracts: choose contracts, meet
   deadlines, build reputation, unlock caravan blueprints, catch the Great Caravan. A caravan exchange trades
   containers of basic goods at drifting prices.
@@ -53,8 +52,8 @@ Factorio `mods` folder:
 * `IntermodalContainers-continued_2.1.5.zip`
 * `FreightForwarding-continued_2.0.0.zip`
 
-Freight Forwarding also needs these mods from the mod portal: Cargo Ships, BZ Lead, BZ Titanium, Fluid Must Flow,
-Robot256Lib, Spidertron Enhancements, Spidertron Patrols and flib. Space Age is optional.
+Freight Forwarding also needs these mods from the mod portal: Cargo Ships, BZ Lead, BZ Titanium, Robot256Lib,
+Spidertron Enhancements, Spidertron Patrols and flib. Space Age is optional.
 
 Start a new game with the **Freight Forwarding Default** map preset (or **Freight Forwarding - Archipelago**).
 

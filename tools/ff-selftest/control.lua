@@ -39,40 +39,12 @@ local function setup()
   else
     log("FFSELFTEST SKIP tank containers (classic mode or no Intermodal Containers)")
   end
-  -- 2. Subsea pipeline: pipe and duct landings across 50 tiles of water
-  if prototypes.entity["ff-pipeline-landing"] then
-    clear(s, {{-10, -30}, {80, -5}}, {4, 56})
-    local a = s.create_entity{name = "ff-pipeline-landing", position = {0.5, -20.5}, direction = defines.direction.west, force = force}
-    local b = s.create_entity{name = "ff-pipeline-landing", position = {60.5, -20.5}, direction = defines.direction.east, force = force}
-    report(remote.call("ff-subsea-pipeline", "partner", a) == b, "pipeline: landing finds the one opposite")
-    report(remote.call("ff-subsea-pipeline", "lay", a) == 60, "pipeline: 60 segments for 60 tiles")
-    storage.pipe = {a = {0.5, -20.5}, b = {60.5, -20.5}}
-    if prototypes.entity["ff-duct-landing"] then
-      local da = s.create_entity{name = "ff-duct-landing", position = {0, -10}, direction = defines.direction.west, force = force}
-      s.create_entity{name = "ff-duct-landing", position = {60, -10}, direction = defines.direction.east, force = force}
-      report(remote.call("ff-subsea-pipeline", "lay", da) == 240, "pipeline: duct landing needs 4 segments per tile")
-      storage.duct = {a = {0, -10}, b = {60, -10}}
-    else
-      report(false, "pipeline: duct landing exists (Fluid Must Flow)")
-    end
-  end
-  -- 3. Archipelago map preset and noise expression
+  -- 2. Archipelago map preset and noise expression
   report(prototypes.named_noise_expression["ff-archipelago"] ~= nil, "archipelago: noise expression exists")
   report(prototypes.named_noise_expression["x-continents"] ~= nil, "islands: x-continents exists")
 end
 
 local function check()
-  local s = game.surfaces.nauvis
-  local function at(p) return s.find_entities_filtered{position = p, radius = 0.6, type = "pipe-to-ground"}[1] end
-  if storage.pipe then
-    local a, b = at(storage.pipe.a), at(storage.pipe.b)
-    report(a and a.name == "ff-pipeline-landing-laid" and b and b.name == "ff-pipeline-landing-laid", "pipeline: landings swapped to laid")
-    if a then a.insert_fluid{name = "water", amount = 100} end
-  end
-  if storage.duct then
-    local a, b = at(storage.duct.a), at(storage.duct.b)
-    report(a and a.name == "ff-duct-landing-laid" and b and b.name == "ff-duct-landing-laid", "pipeline: duct landings swapped to laid")
-  end
   if storage.tank_load then
     local out = storage.tank_load.get_output_inventory()
     report(out.get_item_count("ff-tank-petroleum-gas") == 1, "tank containers: chemical plant fills a tank")
@@ -81,22 +53,7 @@ local function check()
   end
 end
 
-local function check_flow()
-  local s = game.surfaces.nauvis
-  if storage.pipe then
-    local b = s.find_entities_filtered{position = storage.pipe.b, radius = 0.6, type = "pipe-to-ground"}[1]
-    report(b and total(fl(b)) > 0, "pipeline: water reaches the far landing", b and serpent.line(fl(b)))
-    local a = s.find_entities_filtered{position = storage.pipe.a, radius = 0.6, type = "pipe-to-ground"}[1]
-    if a then a.die() end
-  end
-end
-
-local function check_broken()
-  local s = game.surfaces.nauvis
-  if storage.pipe then
-    local b = s.find_entities_filtered{position = storage.pipe.b, radius = 0.6, type = "pipe-to-ground"}[1]
-    report(b and b.name == "ff-pipeline-landing", "pipeline: removing one landing breaks the pipeline")
-  end
+local function summary()
   log(string.format("FFSELFTEST SUMMARY %d passed, %d failed", results.pass, results.fail))
 end
 
@@ -105,6 +62,5 @@ script.on_nth_tick(60, function(e)
   local t = e.tick - (storage.start or 0)
   if t == 60 then setup()
   elseif t == 2100 then check()
-  elseif t == 2400 then check_flow()
-  elseif t == 2700 then check_broken() end
+  elseif t == 2400 then summary() end
 end)

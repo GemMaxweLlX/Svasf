@@ -34,8 +34,6 @@ handler.add_libraries {
   require "scripts.spoilage-sensor",
   require "scripts.freight-contract",
   require "scripts.sea-power",
-  require "scripts.subsea-cable",
-  require "scripts.subsea-pipeline",
   require "scripts.cargo-sensor",
   require "scripts.caravan-exchange",
   require "scripts.routes-panel",

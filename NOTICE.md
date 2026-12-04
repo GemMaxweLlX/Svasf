@@ -41,8 +41,6 @@ These are separate mods, downloaded from the mod portal, each under its own lice
   [BZ Titanium](https://mods.factorio.com/mod/bztitanium), [Robot256Lib](https://mods.factorio.com/mod/Robot256Lib),
   [Spidertron Enhancements](https://mods.factorio.com/mod/SpidertronEnhancements),
   [Spidertron Patrols](https://mods.factorio.com/mod/SpidertronPatrols), [flib](https://mods.factorio.com/mod/flib).
-* [Fluid Must Flow](https://mods.factorio.com/mod/FluidMustFlow) (LGPL-3.0) — the duct landing of the subsea
-  pipeline is built on its duct to ground at load time; none of its files are copied here.
 * Optional integrations with other mods (`FreightForwarding/compatibility/`) only change those mods' prototypes when
   they are installed; none of their files are included.
 

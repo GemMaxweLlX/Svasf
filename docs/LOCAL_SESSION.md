@@ -20,7 +20,6 @@
 |---|---|---|
 | Freight Forwarding (из этого репозитория, `FreightForwarding_2.0.0.zip`) | 2.0.0 | сам мод |
 | Intermodal Containers (continued) (`dist/IntermodalContainers-continued_2.1.5.zip`) | 2.1.5 | контейнеры |
-| Fluid Must Flow | 1.5.1 | обязательная зависимость FF |
 | Cargo Ships | 2.1.8 | корабли |
 | Cargo Ships Graphics | — | графика кораблей (в облаке была заглушка) |
 | Cargo Ships Oil Rig | 2.1.2 | нефтяные платформы |
