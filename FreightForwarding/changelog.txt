@@ -121,6 +121,11 @@ Date: 7 November 2026
     - Light silos and small landing pads can be upgraded in place (upgrade planner)
     - Titansteel no longer blocks the first rocket: rocket parts stay vanilla, rocket frames are unlocked with titansteel
   New features:
+    - Map generator sliders for Nauvis (Terrain): islands (frequency: more, smaller islands; size: bigger islands),
+      starting island size and, in extended mode, sea lanes
+    - Sea lanes (extended mode): deep water lanes along the edges of big cells cut through the island terrain, so the
+      whole sea is connected and ships can reach every coast; the starting island is left whole
+    - Deep water is darker on the map (extended mode)
     - Dredger planner: a shortcut bar selection tool that plans dredging platform ghosts on every charted seamount or
       vent where one fits (alt-select: the best dredger researched)
     - Lava barge Mk2 (Space Age): twice the hold of a cargo ship, heat-shielded, 15% slower than the lava barge

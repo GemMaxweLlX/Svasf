@@ -105,3 +105,16 @@ legacy.extend{
     }
   },
 }
+
+-- Extended mode: deep water is darker on the map, so it is easy to see where only ships can go
+if not settings.startup["ff-classic-mode"].value then
+  for _, name in pairs{"deepwater", "deepwater-green"} do
+    local tile = data.raw.tile[name]
+    local c = tile and tile.map_color
+    if c then
+      local r, g, b = c.r or c[1] or 0, c.g or c[2] or 0, c.b or c[3] or 0
+      local k = (r > 1 or g > 1 or b > 1) and 1 or 255  -- colours may be 0..1 or 0..255
+      tile.map_color = {r = r * k * 0.5 / 255, g = g * k * 0.5 / 255, b = b * k * 0.65 / 255}
+    end
+  end
+end

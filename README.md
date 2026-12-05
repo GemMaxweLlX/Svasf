@@ -37,7 +37,9 @@ Everything from classic mode, plus:
 * **Delivery permits** — some key technologies first need a container delivered to a research post on a planet.
 * **Logistics tools** — cargo sensor (unpacked contents of a stopped train or ship as signals), spoilage sensor,
   routes panel (every train and ship at a glance), freight statistics.
-* **Maps** — Freight Forwarding island terrain and an **Archipelago** map preset and scenario with goals and rewards.
+* **Maps** — Freight Forwarding island terrain with map sliders (islands, sea lanes, starting island), deep water
+  lanes that connect the whole sea, darker deep water on the map, and an **Archipelago** map preset and scenario
+  with goals and rewards.
 * **Compatibility** — Krastorio 2 and K2 Spaced Out, Mining Space Industries II, planet mods (Cerys, Maraxsis,
   Muluna, Moshine), Alien Biomes, LTN, Cybersyn, AAI Industry and more: see
   [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
