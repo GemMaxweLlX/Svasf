@@ -27,6 +27,9 @@ data:extend{
   {type = "int-setting", name = "ff-contract-deadline", setting_type = "runtime-global", default_value = 180, minimum_value = 5, maximum_value = 10000, order = "f-c"},
   {type = "int-setting", name = "ff-contract-great-period", setting_type = "runtime-global", default_value = 180, minimum_value = 10, maximum_value = 10000, order = "f-d2"},
   {type = "int-setting", name = "ff-contract-penalty", setting_type = "runtime-global", default_value = 5, minimum_value = 0, maximum_value = 100, order = "f-d"},
+  -- Sea events on Nauvis (scripts/sea-events.lua)
+  {type = "bool-setting", name = "ff-sea-storms", setting_type = "runtime-global", default_value = true, order = "d-b"},
+  {type = "bool-setting", name = "ff-sea-bonus-events", setting_type = "runtime-global", default_value = true, order = "d-c"},
   {
     type = "bool-setting",
     name = "ff-map-tags",
