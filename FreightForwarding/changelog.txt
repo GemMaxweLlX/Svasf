@@ -127,8 +127,6 @@ Date: 7 November 2026
   New features:
     - Dredger planner: a shortcut bar selection tool that plans dredging platform ghosts on every charted seamount or
       vent where one fits (alt-select: the best dredger researched)
-    - Living reefers (Space Age, map setting, off by default): reefers in trains and ships use 1 bioflux or
-      nutrients per 10 minutes from the same hold; hungry reefers slow spoilage 2 times instead of 5
     - Lava barge Mk2 (Space Age): twice the hold of a cargo ship, heat-shielded, 15% slower than the lava barge
     - Cryo tanks (Space Age): tank containers for Aquilo's fluids (ammonia, fluorine, lithium brine); cryogenic
       fluids boil off (half after 50 minutes, all after 100) unless re-cooled in a cryogenic plant
@@ -146,8 +144,6 @@ Date: 7 November 2026
     - Subsea pipeline: pipeline landings facing each other across the water, joined by a pipeline laid along the
       seabed (up to 255 tiles, pipeline segments, 2 tiles per second). Duct landings built on Fluid Must Flow's duct
       to ground carry huge flows. Fluid Must Flow is now a required dependency
-    - Cargo insurance: insurance offices receive part of the cargo of destroyed cargo wagons, ships, boats and
-      spidertrons (map setting, 50% by default)
     - "Archipelago" scenario and map preset: a small starting island among many small islands, with a chain of goals
       and rewards from cargo ships to the rocket silo
   Compatibility:
@@ -157,7 +153,6 @@ Date: 7 November 2026
       silo can launch them. Lore: MSI is a partner of the Long Caravan - its cargo is packed in intermodal
       containers, and an "MSI charter" contract pays with research speed and a new MSI mission
   Quality of life:
-    - Fuel depot: trains and ships stopped within 10 tiles refuel from it and drop their burnt fuel into it
     - Map tags for rocket silo holes, cobalt vents and big lava pools when they are charted (setting; remote
       interface add_map_tags to tag an existing map)
     - The dredger can be mined and moved: the seamount/vent and the original tiles are restored
@@ -180,7 +175,7 @@ Date: 7 November 2026
     - Dry dock: cargo, fuel or the old ship that don't fit into a full dock are put on the ground instead of being lost
     - Subsea cable and pipeline: removing a landing while laying gives back the cable or segments not yet laid
     - Delivery permits no longer stop working after a force is merged or deleted
-    - Freight contracts are only checked for forces that researched them; living reefers forget removed wagons
+    - Freight contracts are only checked for forces that researched them
     - The Archipelago scenario is no longer listed as excluded from the mod package
   Locale:
     - Catalan, Swedish and Czech translations from the original mod
