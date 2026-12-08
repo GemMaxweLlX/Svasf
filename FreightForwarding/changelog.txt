@@ -178,7 +178,9 @@ Date: 7 November 2026
     - Freight contracts are only checked for forces that researched them
     - The Archipelago scenario is no longer listed as excluded from the mod package
   Locale:
-    - Catalan, Swedish and Czech translations from the original mod
+    - Complete translations into Simplified and Traditional Chinese, Spanish, Brazilian Portuguese, Polish, Korean,
+      Hungarian, Czech, Catalan and Swedish (Catalan keeps the strings from the original mod)
+    - Removed duplicated "alliance=" key text in several languages
     - Fixed broken item and entity icons in the French, Japanese and Ukrainian tips, and broken colour tags in the
       Russian map preset description
     - Ukrainian map preset names now match the names their description tells you to pick

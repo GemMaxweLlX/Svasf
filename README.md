@@ -43,7 +43,8 @@ Everything from classic mode, plus:
 * **Compatibility** — Krastorio 2 and K2 Spaced Out, Mining Space Industries II, planet mods (Cerys, Maraxsis,
   Muluna, Moshine), Alien Biomes, LTN, Cybersyn, AAI Industry and more: see
   [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
-* **Languages** — English, Russian, Ukrainian, French, German and Japanese; parts in Catalan, Polish, Swedish and others.
+* **Languages** — English, Russian, Ukrainian, French, German, Japanese, Simplified and Traditional Chinese, Spanish,
+  Brazilian Portuguese, Polish, Korean, Hungarian, Czech, Catalan and Swedish.
 
 ## Installing
 
