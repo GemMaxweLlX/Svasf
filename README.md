@@ -36,6 +36,8 @@ Everything from classic mode, plus:
 * **The Long Caravan** — Space Age's endgame becomes interstellar freight contracts: choose contracts, meet
   deadlines, build reputation, unlock caravan blueprints, catch the Great Caravan. A caravan exchange trades
   containers of basic goods at drifting prices.
+* **Island orders** — in the middle of the game, settlements on other islands order containers of goods with a
+  deadline and pay with containers of raw resources that you ship home.
 * **Delivery permits** — some key technologies first need a container delivered to a research post on a planet.
 * **Logistics tools** — cargo sensor (unpacked contents of a stopped train or ship as signals), spoilage sensor,
   routes panel (every train and ship at a glance), freight statistics.
