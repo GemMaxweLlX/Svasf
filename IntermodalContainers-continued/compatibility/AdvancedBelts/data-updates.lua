@@ -13,7 +13,7 @@ local tech_bases = {
 local tech_units = {}
 for tier, tech_name in pairs(tech_bases) do
   local base_tech = data.raw.technology[tech_name]
-  unit = table.deepcopy(base_tech.unit)
+  local unit = table.deepcopy(base_tech.unit)
   unit.count = unit.count * 2
   tech_units[tier] = unit
 end

@@ -55,8 +55,7 @@
   ],
   "package": {
     "ignore": [
-      "resources/*",
-      "scenarios/*"
+      "resources/*"
     ]
   }
 }

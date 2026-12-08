@@ -31,7 +31,7 @@ end
 
 local function list_to_array(list)
   local array = {}
-  for _, v in pairs(item) do
+  for _, v in pairs(list) do
       array[#array+1] = v
   end
   return array

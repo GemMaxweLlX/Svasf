@@ -57,8 +57,6 @@ def continued(rel, text):
         deps.append("! FreightForwarding")
         info["dependencies"] = deps
         text = json.dumps(info, indent=2, ensure_ascii=False)
-    if rel.as_posix() == "compatibility/milestones/presets.lua":
-        text = text.replace('"FreightForwarding"', f'"{CONTINUED}"')
     return text
 
 

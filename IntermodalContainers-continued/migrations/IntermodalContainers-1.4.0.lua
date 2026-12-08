@@ -1,4 +1,4 @@
-function reapply_research(force, research) 
+local function reapply_research(force, research) 
 	if force.technologies[research] and force.technologies[research].researched then
 		for _,effect in pairs(force.technologies[research].effects) do
 			if effect.type == "unlock-recipe" then

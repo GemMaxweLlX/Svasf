@@ -1,0 +1,51 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lua 5.2 and luacheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.2 lua-check
+
+      - name: luacheck (both mods and tools)
+        run: luacheck .
+
+      - name: Data stage without Space Age (mock)
+        working-directory: tools/mock-data-stage
+        run: |
+          lua5.2 harness.lua ../../FreightForwarding base noise-base.lua 2>/dev/null | tee base.log
+          grep -q "^done, problems: 0$" base.log
+          lua5.2 check.lua noise-base.lua | tee check-base.log
+          grep -q ", 0 problems$" check-base.log
+
+      - name: Data stage with Space Age (mock)
+        working-directory: tools/mock-data-stage
+        run: |
+          lua5.2 harness.lua ../../FreightForwarding sa noise-sa.lua 2>/dev/null | tee sa.log
+          grep -q "^done, problems: 0$" sa.log
+          lua5.2 check.lua noise-sa.lua | tee check-sa.log
+          grep -q ", 0 problems$" check-sa.log
+
+      - name: Locale files
+        run: python3 tools/check-locale.py
+
+      - name: Build the mod portal zips
+        run: python3 tools/build-portal.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mods
+          path: dist/*.zip
+          retention-days: 14
