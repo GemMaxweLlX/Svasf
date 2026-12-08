@@ -3,6 +3,8 @@ Version: 2.1.5
 Date: 8 November 2026
   Bugfixes:
     - The recipe consistency check no longer logs other mods' packing recipes as broken
+    - Technology prerequisites given to the add_tier interface with old Deadlock names are now renamed (the
+      renamed names were computed and thrown away)
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.4
 Date: 7 November 2026

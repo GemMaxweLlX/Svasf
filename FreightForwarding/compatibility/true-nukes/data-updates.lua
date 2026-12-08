@@ -1,6 +1,6 @@
 if not mods["True-Nukes"] then return end
 
-function startsWith(inputstr, start) 
+local function startsWith(inputstr, start) 
   return inputstr:sub(1, #start) == start 
 end
 

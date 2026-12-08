@@ -1,5 +1,4 @@
 -- Improved machines and quality-of-life additions. Runs in data-updates.
---   * fuel depot (all games): trains and ships stopped next to it refuel and drop off burnt fuel
 --   * dredger can be mined and moved (all games, see scripts/dredging-platform.lua)
 --   Space Age only:
 --   * containerization machine tier 4 (Fulgora)
@@ -24,51 +23,6 @@ local function science(...)
   for _, name in pairs{...} do ingredients[#ingredients + 1] = {name, 1} end
   return ingredients
 end
-
----------------------------------------------------------------------------------------------------
--- Fuel depot
-
-local chest = data.raw.container["steel-chest"]
-local depot_tint = {r = 1, g = 0.8, b = 0.4, a = 1}
-local depot = table.deepcopy(chest)
-depot.name = "ff-fuel-depot"
-depot.localised_name = {"entity-name.ff-fuel-depot"}
-depot.localised_description = {"entity-description.ff-fuel-depot"}
-depot.icons = tinted(chest, depot_tint)
-depot.icon = nil
-depot.minable = {mining_time = 0.2, result = "ff-fuel-depot"}
-depot.next_upgrade = nil
-depot.fast_replaceable_group = nil
-if depot.picture and depot.picture.layers and depot.picture.layers[1] then
-  depot.picture.layers[1].tint = depot_tint
-end
-
-local depot_item = table.deepcopy(data.raw.item["steel-chest"])
-depot_item.name = "ff-fuel-depot"
-depot_item.localised_name = {"entity-name.ff-fuel-depot"}
-depot_item.localised_description = {"entity-description.ff-fuel-depot"}
-depot_item.icons = tinted(data.raw.item["steel-chest"], depot_tint)
-depot_item.icon = nil
-depot_item.place_result = "ff-fuel-depot"
-depot_item.order = (depot_item.order or "") .. "-ff"
-
-data:extend{
-  depot,
-  depot_item,
-  {
-    type = "recipe",
-    name = "ff-fuel-depot",
-    enabled = false,
-    energy_required = 1,
-    ingredients = {
-      {type = "item", name = "steel-chest", amount = 1},
-      {type = "item", name = "electronic-circuit", amount = 5},
-      {type = "item", name = "fast-inserter", amount = 2},
-    },
-    results = {{type = "item", name = "ff-fuel-depot", amount = 1}},
-  },
-}
-util.add_unlock("ff-battery-charging", "ff-fuel-depot")
 
 ---------------------------------------------------------------------------------------------------
 -- Dredger can be mined (and rebuilt elsewhere); the script restores the seamount and water

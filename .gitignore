@@ -1,3 +1,6 @@
 /FreightForwarding_*.zip
 /IntermodalContainers*.zip
 /dist/
+/tools/mock-data-stage/noise-*.lua
+/tools/mock-data-stage/*.log
+*.ppm

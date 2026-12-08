@@ -13,7 +13,7 @@ local function remote_interface_fragment()
       if not script.active_mods["space-age"] or settings.startup["ff-classic-mode"].value then return {} end
       return {
         ["Freight Forwarding: Space Age"] = {
-          required_mods = {"FreightForwarding", "space-age"},
+          required_mods = {script.mod_name, "space-age"},  -- the portal build is "FreightForwarding-continued"
           milestones = {
             {type = "group", name = "Freight"},
             {type = "item", name = "ff-light-rocket-silo", quantity = 1},

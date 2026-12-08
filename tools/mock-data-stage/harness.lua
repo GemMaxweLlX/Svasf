@@ -23,6 +23,8 @@ util = {
   empty_sprite = function() return {filename = "__core__/graphics/empty.png", width = 1, height = 1, frame_count = 1} end,
   table = { deepcopy = table.deepcopy },
   merge = function(ts) local r = {} for _, t in pairs(ts) do for k, v in pairs(t) do r[k] = v end end return r end,
+  sprite_load = function(path, t) local r = table.deepcopy(t or {}) r.filename = path .. ".png" return r end,
+  copy = table.deepcopy,
   split = function(s, sep) local r = {} for p in s:gmatch("[^" .. sep .. "]+") do r[#r + 1] = p end return r end,
 }
 defines = { direction = { north = 0, east = 4, south = 8, west = 12 } }
@@ -36,18 +38,36 @@ local defaults = {
   recipe = function(n) return {type = "recipe", name = n, ingredients = {{type = "item", name = "iron-plate", amount = 1}}, results = {{type = "item", name = n, amount = 1}}} end,
   tile = function(n) return {type = "tile", name = n, collision_mask = {layers = {ground_tile = true}}, variants = {}, build_sound = {small = {filename = "x.ogg"}}} end,
   item = function(n) return {type = "item", name = n, stack_size = 50, place_as_tile = (n == "landfill") and {result = "landfill", condition = {layers = {water_tile = true}}, condition_size = 1} or nil} end,
+  ["pipe-to-ground"] = function(n) return {type = "pipe-to-ground", name = n, icon = "__base__/graphics/icons/pipe-to-ground.png", max_health = 150,
+    fluid_box = {volume = 100, pipe_connections = {{direction = 0, position = {0, 0}}, {connection_type = "underground", direction = 8, position = {0, 0}, max_underground_distance = 10}}}} end,
+  ["item-group"] = function(n) return nil end,
   ["noise-expression"] = function(n) return nil end,
   ["noise-function"] = function(n) return nil end,
   ["collision-layer"] = function(n) return nil end,
   ["autoplace-control"] = function(n) return nil end,
 }
+-- Fields that the mod reads from vanilla prototypes to scale them; a made-up prototype answers with these values.
+-- Only reads fall through to these defaults: pairs() and rawget() still see an empty field.
+local numeric_fields = {
+  rotation_speed = 0.02, extension_speed = 0.05, max_speed = 0.3, weight = 1000, max_health = 500,
+  braking_force = 10, mining_speed = 0.5, crafting_speed = 1, energy_per_hit_point = 1, stack_size = 50,
+}
+local string_fields = {
+  max_power = "600kW", energy_per_movement = "5kJ", energy_per_rotation = "5kJ", energy_usage = "100kW",
+  consumption = "600kW", energy_per_move = "5kJ", buffer_capacity = "5MJ", input_flow_limit = "300kW",
+  output_flow_limit = "300kW", production = "100kW",
+}
+field_defaults = {__index = function(_, k)
+  if numeric_fields[k] then return numeric_fields[k] end
+  if string_fields[k] then return string_fields[k] end
+end}
 local accessed_missing = {}
 local raw = {}
 data = { raw = setmetatable(raw, {__index = function(t, type)
   local by_name = setmetatable({}, {__index = function(t2, name)
     local f = defaults[type]
     local proto
-    if f then proto = f(name) else proto = {type = type, name = name, flags = {}, inventory_size = 40, friction = 0.01, energy_source = {type = "electric"}} end
+    if f then proto = f(name) else proto = setmetatable({type = type, name = name, flags = {}, inventory_size = 40, friction = 0.01, energy_source = {type = "electric"}}, field_defaults) end
     if proto == nil then return nil end
     accessed_missing[type .. "/" .. name] = true
     rawset(t2, name, proto)
@@ -67,12 +87,14 @@ end
 data.raw["map-gen-presets"]["default"] = {type = "map-gen-presets", name = "default"}
 data.raw["utility-constants"]["default"] = {type = "utility-constants", name = "default", main_menu_simulations = {}}
 data.raw.lab.lab = {type = "lab", name = "lab", inputs = {"automation-science-pack", "logistic-science-pack", "chemical-science-pack"}}
-data.raw.locomotive.locomotive = {type = "locomotive", name = "locomotive", energy_source = {type = "burner", fuel_categories = {"chemical"}, fuel_inventory_size = 1}}
+data.raw.locomotive.locomotive = {type = "locomotive", name = "locomotive", max_speed = 1.2, max_power = "600kW", weight = 2000, energy_source = {type = "burner", fuel_categories = {"chemical"}, fuel_inventory_size = 1}}
 data.raw["cargo-wagon"]["cargo-wagon"] = {type = "cargo-wagon", name = "cargo-wagon", inventory_size = 40}
 data.raw.character.character = {type = "character", name = "character", inventory_size = 80}
 data.raw.pump.pump = {type = "pump", name = "pump"}
 data.raw["mining-drill"].pumpjack = {type = "mining-drill", name = "pumpjack", graphics_set = {animation = {north = {layers = {{filename = "p.png", width = 206, height = 172, scale = 0.5, shift = {0, 0}}}}}}, radius_visualisation_picture = {filename = "r.png", width = 12, height = 12}}
 data.raw.pipe.pipe = {type = "pipe", name = "pipe", icon = "__base__/graphics/icons/pipe.png", pictures = {straight_vertical = {filename = "a.png", width = 64, height = 64}, fluid_background = {filename = "b.png"}}}
+data.raw["pipe-to-ground"]["pipe-to-ground"] = {type = "pipe-to-ground", name = "pipe-to-ground", icon = "__base__/graphics/icons/pipe-to-ground.png", max_health = 150,
+  fluid_box = {volume = 100, pipe_connections = {{direction = 0, position = {0, 0}}, {connection_type = "underground", direction = 8, position = {0, 0}, max_underground_distance = 10}}}}
 data.raw.radar.radar = {type = "radar", name = "radar", pictures = {layers = {{filename = "r.png"}, {filename = "s.png", draw_as_shadow = true}}}}
 data.raw["rocket-silo"]["rocket-silo"] = {type = "rocket-silo", name = "rocket-silo", collision_box = {{-4.4, -4.4}, {4.4, 4.4}}, selection_box = {{-4.5, -4.5}, {4.5, 4.5}}, base_day_sprite = {}, circuit_connector = {}}
 data.raw["offshore-pump"]["offshore-pump"] = {type = "offshore-pump", name = "offshore-pump"}
@@ -136,6 +158,7 @@ local stubs = {
 }
 function require(name)
   if loaded[name] ~= nil then return loaded[name] end
+  if name == "util" then return util end  -- core lualib, always on the path in Factorio
   local path, stubname = resolve(name)
   if stubname then
     local key = stubname:gsub("%.", "/")
@@ -232,4 +255,5 @@ if SPACE_AGE then
   print("nauvis tiles: " .. table.concat(r, ", "))
   print("silo item place_result: " .. tostring(raw.item["rocket-silo"].place_result))
 end
+print("made-up prototypes (not defined by the mod or the stubs): " .. table_size(accessed_missing))
 print("done, problems: " .. problems)

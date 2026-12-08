@@ -82,7 +82,7 @@ end
 ---@param origin MapPosition|ChunkPosition
 ---@param target MapPosition|ChunkPosition
 ---@return number angle The angle in degrees
-function get_angle(origin, target)
+local function get_angle(origin, target)
   local dx = (target.x or target[1]) - (origin.x or origin[1])
   local dy = (target.y or target[2]) - (origin.y or origin[2])
   local rad = math.atan2(dy, dx)
@@ -96,7 +96,7 @@ end
 
 ---@param angle number angle to check
 ---@param segment ShadowAngle
-function is_angle_in_segment(angle, segment)
+local function is_angle_in_segment(angle, segment)
   local end_angle = (segment.start + segment.length) % 360
   if segment.start < end_angle then
     return segment.start <= angle and angle <= end_angle
@@ -111,8 +111,8 @@ end
 ---@param surface LuaSurface
 ---@param max_iterations uint?
 ---@return ChunkPosition? chunk_to_scan, boolean completed, uint iterations
-function run_scan(scanner_data, scanner_chunk_position, scanner_position, surface, max_iterations)
-  local chunk_str
+local function run_scan(scanner_data, scanner_chunk_position, scanner_position, surface, max_iterations)
+  local chunk_str = nil
   local chunk --[[@type ChunkPosition]]
   local iteration = 0
   local radius_increases = 0

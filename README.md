@@ -9,7 +9,7 @@ This repository keeps two [Factorio](https://factorio.com) mods alive on **Facto
 | Folder | Mod | What it is |
 |---|---|---|
 | [`FreightForwarding/`](FreightForwarding/) | **Freight Forwarding 2.0.0** | A small overhaul about long-distance logistics: island terrain, ships, containers and resources far away. Ported from Factorio 1.1 (version 1.9.0) and extended for Space Age. |
-| [`IntermodalContainers-continued/`](IntermodalContainers-continued/) | **Intermodal Containers (continued) 2.1.5** | Load items into containers for dense transport. A continuation of Intermodal Containers for Factorio 2.1; required by Freight Forwarding. |
+| [`IntermodalContainers-continued/`](IntermodalContainers-continued/) | **Intermodal Containers (continued) 2.1.5** | Load items into containers for dense transport. A continuation of Intermodal Containers for Factorio 2.1; Freight Forwarding is built around it (an optional dependency, but strongly recommended). |
 
 Both mods are published on the mod portal under the names `FreightForwarding-continued` and
 `IntermodalContainers-continued`, so they don't clash with the original mods.
@@ -38,12 +38,13 @@ Everything from classic mode, plus:
   containers of basic goods at drifting prices.
 * **Delivery permits** — some key technologies first need a container delivered to a research post on a planet.
 * **Logistics tools** — cargo sensor (unpacked contents of a stopped train or ship as signals), spoilage sensor,
-  routes panel (every train and ship at a glance), freight statistics, cargo insurance.
+  routes panel (every train and ship at a glance), freight statistics.
 * **Maps** — Freight Forwarding island terrain and an **Archipelago** map preset and scenario with goals and rewards.
 * **Compatibility** — Krastorio 2 and K2 Spaced Out, Mining Space Industries II, planet mods (Cerys, Maraxsis,
   Muluna, Moshine), Alien Biomes, LTN, Cybersyn, AAI Industry and more: see
   [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
-* **Languages** — English, Russian, Ukrainian, French, German and Japanese.
+* **Languages** — English, Russian, Ukrainian, French, German, Japanese, Simplified and Traditional Chinese, Spanish,
+  Brazilian Portuguese, Polish, Korean, Hungarian, Czech, Catalan and Swedish.
 
 ## Installing
 
@@ -53,8 +54,10 @@ Factorio `mods` folder:
 * `IntermodalContainers-continued_2.1.5.zip`
 * `FreightForwarding-continued_2.0.0.zip`
 
-Freight Forwarding also needs these mods from the mod portal: Cargo Ships, BZ Lead, BZ Titanium, Fluid Must Flow,
-Robot256Lib, Spidertron Enhancements, Spidertron Patrols and flib. Space Age is optional.
+Freight Forwarding also needs these mods from the mod portal: Cargo Ships, Cargo Ships Oil Rig, BZ Lead,
+BZ Titanium and Fluid Must Flow (the game downloads their own dependencies, such as Robot256Lib, with them).
+Space Age and the mods listed in [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) (Spidertron Patrols, aircraft,
+Mini Trains...) are optional.
 
 Start a new game with the **Freight Forwarding Default** map preset (or **Freight Forwarding - Archipelago**).
 
@@ -67,9 +70,22 @@ python3 tools/build-portal.py --original # dist/FreightForwarding_<version>.zip,
 
 ## Testing
 
+Every push and pull request runs the checks in [`.github/workflows/check.yml`](.github/workflows/check.yml):
+luacheck, the mock data stage with and without Space Age, the locale check and the portal build. To run them
+yourself (Lua 5.2, luacheck and Python 3):
+
+```
+luacheck .
+cd tools/mock-data-stage && lua5.2 harness.lua ../../FreightForwarding base noise-base.lua && lua5.2 check.lua noise-base.lua
+lua5.2 harness.lua ../../FreightForwarding sa noise-sa.lua && lua5.2 check.lua noise-sa.lua && cd ../..
+python3 tools/check-locale.py
+```
+
 * [`tools/ff-selftest/`](tools/ff-selftest/) — a test mod: on a throwaway map it builds test setups and writes
   `FFSELFTEST PASS/FAIL` lines to `factorio-current.log`.
 * [`tools/mock-data-stage/`](tools/mock-data-stage/) — checks the data stage and noise expressions without Factorio.
+* [`tools/check-locale.py`](tools/check-locale.py) — checks every translation against English: unknown keys,
+  parameters, item and entity icons in the text, unbalanced tags.
 * [`docs/LOCAL_TESTING.md`](docs/LOCAL_TESTING.md) — checklist for things that can only be seen in the game client.
 * [`docs/LOCAL_SESSION.md`](docs/LOCAL_SESSION.md) — automated checks on your own PC, with the list of mods to download.
 

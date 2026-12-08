@@ -1,6 +1,9 @@
+-- script.mod_name: "FreightForwarding", or "FreightForwarding-continued" in the mod portal build
+local THIS_MOD = script.mod_name
+
 return {
   ["Freight Forwarding"] = {
-    required_mods = {"FreightForwarding"},
+    required_mods = {THIS_MOD},
     milestones = {
       {type="group",      name="Science"},
       {type="item",       name="automation-science-pack",   quantity=1},
@@ -50,7 +53,7 @@ return {
     }
   },
   ["Freight Forwarding + Krastorio2"] = {
-    required_mods = {"FreightForwarding", "Krastorio2"},
+    required_mods = {THIS_MOD, "Krastorio2"},
     milestones = {
         {type="group",      name="Science"},
         {type="item",       name="basic-tech-card",              quantity=1},

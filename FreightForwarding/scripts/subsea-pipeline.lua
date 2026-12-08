@@ -3,6 +3,7 @@
 -- player's inventory) and the laying time. While the pipeline is laid a line grows across the water; when it is
 -- done both landings are swapped to their "laid" twins, whose underground connection joins them.
 -- Removing a laid landing breaks the pipeline: the other end goes back to an unlaid landing, the seabed pipe is lost.
+-- Removing a landing while the pipeline is being laid leaves the segments not yet laid at the other landing.
 
 local KINDS = {
   ["ff-pipeline-landing"] = {laid = "ff-pipeline-landing-laid", per_tile = 1},
@@ -157,10 +158,22 @@ end
 ---------------------------------------------------------------------------------------------------
 -- Laying
 
-local function start(a, b)
+--- A job cut short (a landing was removed): the material not yet laid is left at the landing that remains
+local function refund(job)
+  if not (job.item and job.count and job.count > 0) then return end
+  local left = math.floor(job.count * math.max(0, job.finish - game.tick) / math.max(1, job.finish - job.start))
+  local landing = (job.a.valid and job.a) or (job.b.valid and job.b)
+  if left > 0 and landing then
+    landing.surface.spill_item_stack{position = landing.position, stack = {name = job.item, count = left},
+                                     enable_looted = true, force = landing.force, allow_belts = false}
+  end
+end
+
+local function start(a, b, item, count)
   local line = rendering.draw_line{color = {0.35, 0.75, 1, 0.8}, width = 4, from = a, to = a, surface = a.surface,
                                    dash_length = 1, gap_length = 0.4}
-  data().jobs[#data().jobs + 1] = {a = a, b = b, start = game.tick, finish = game.tick + laying_ticks(a, b), line = line}
+  data().jobs[#data().jobs + 1] = {a = a, b = b, start = game.tick, finish = game.tick + laying_ticks(a, b), line = line,
+                                   item = item, count = count}
 end
 
 local function try_start(player, landing)
@@ -173,7 +186,7 @@ local function try_start(player, landing)
     return
   end
   player.remove_item{name = SEGMENT, count = need}
-  start(landing, other)
+  start(landing, other, SEGMENT, need)
   player.print({"ff-pipeline.started", math.floor(distance(landing, other)), need, format_time(laying_ticks(landing, other))})
 end
 
@@ -183,6 +196,7 @@ local function update()
     local job = jobs[i]
     if not (job.a.valid and job.b.valid) then
       if job.line and job.line.valid then job.line.destroy() end
+      refund(job)
       table.remove(jobs, i)
     elseif game.tick >= job.finish then
       if job.line and job.line.valid then job.line.destroy() end

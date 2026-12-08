@@ -55,7 +55,7 @@ titanium from other islands, titansteel smelted in faraway lava pools, rocket si
 
 ### For every game
 Port cranes, cable terminals and subsea cables laid between shores, offshore wind turbines and tidal generators, a spoilage sensor for trains,
-a fuel depot, map tags, freight statistics.
+map tags, freight statistics.
 
 ### Required
 Cargo Ships, Cargo Ships Oil Rig, BZ Lead, BZ Titanium; Intermodal Containers (continued) recommended.

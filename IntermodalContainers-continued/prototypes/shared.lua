@@ -612,9 +612,11 @@ function IC.create_crating_technology(tier, colour, prerequisites, unit)
     unit = table.deepcopy(base_tech.unit)
     unit.count = unit.count * 2
   end
-  for _, prerequisite in pairs(prerequisites) do
-    prerequisite = IC.migrate_api({technology = prerequisite})
+  local migrated = {}
+  for i, prerequisite in pairs(prerequisites or {}) do
+    migrated[i] = IC.migrate_api({technology = prerequisite})
   end
+  prerequisites = migrated
   local order = type(tier) == "number" and string.format("%03d",tier) or tier
   data:extend({
     {

@@ -10,7 +10,9 @@ cd tools/mock-data-stage
 # 1. settings → data → data-updates → data-final-fixes на заглушках (без Space Age / с Space Age)
 lua5.2 harness.lua ../../FreightForwarding base noise-base.lua
 lua5.2 harness.lua ../../FreightForwarding sa   noise-sa.lua
-#    ловит ошибки выполнения и остатки формата 1.1 (рецепты, флаг "hidden", hr_version, маски коллизий)
+#    ловит ошибки выполнения и остатки формата 1.1 (рецепты, флаг "hidden", hr_version, маски коллизий).
+#    Прототипы, которых нет ни в моде, ни в заглушках, создаются на лету (их число печатается в конце);
+#    для таких прототипов поля вроде max_speed или rotation_speed берутся из field_defaults в harness.lua.
 
 # 2. Разбор всех noise-выражений по грамматике 2.x: неизвестные функции, переменные, именованные аргументы
 lua5.2 check.lua noise-base.lua

@@ -19,7 +19,6 @@ local TIPS = {
   {"ff-ext-sea-power", "[item=ff-port-crane]", "ff-port-crane"},
   {"ff-ext-dredger-planner", "[item=ff-dredging-platform]", "ff-dredging-platform"},
   {"ff-ext-dry-dock", "[item=ff-dry-dock]", "ff-dry-dock"},
-  {"ff-ext-insurance", "[item=ff-insurance-office]", "ff-insurance-office"},
   {"ff-ext-exchange", "[item=ff-caravan-exchange]", "ff-caravan-exchange"},
   {"ff-ext-great-caravan", "[item=ff-freight-consignment]", "ff-freight-consignment"},
 }
