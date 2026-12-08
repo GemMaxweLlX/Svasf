@@ -493,6 +493,7 @@ local function check()
     force.print({"ff-contract.new-offers", state.number})
   end
   for _, force in pairs(game.forces) do
+    if not contract_available(force) then goto next_force end  -- enemy, neutral and forces without the research
     local state = get_state(force)
     local changed = false
     for _, platform in pairs(force.platforms) do
@@ -520,6 +521,7 @@ local function check()
       end
     end
     if changed then update_all_panels(force) end
+    ::next_force::
   end
 end
 

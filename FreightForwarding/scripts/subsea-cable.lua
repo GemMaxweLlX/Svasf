@@ -2,7 +2,8 @@
 -- cable goes. The window shows, for every other landing on the surface, the distance, the cable needed (one per
 -- tile, taken from the player's inventory; each planet lays its own cable, see CABLES) and the laying time. While it is being laid a line grows towards the other
 -- landing; when done, the landings are joined by a normal copper wire, which carries power both ways.
--- Removing a landing cuts the cable (the cable on the seabed is lost).
+-- Removing a landing cuts the cable (the cable on the seabed is lost). Removing one while the cable is being laid
+-- leaves the cable not yet laid at the other landing.
 
 local LANDING = "ff-cable-landing"
 -- Cable laid on each planet (Space Age: landings only on Nauvis and Gleba); other surfaces use the subsea cable
@@ -107,6 +108,17 @@ end
 ---------------------------------------------------------------------------------------------------
 -- Laying
 
+--- A job cut short (a landing was removed): the material not yet laid is left at the landing that remains
+local function refund(job)
+  if not (job.item and job.count and job.count > 0) then return end
+  local left = math.floor(job.count * math.max(0, job.finish - game.tick) / math.max(1, job.finish - job.start))
+  local landing = (job.a.valid and job.a) or (job.b.valid and job.b)
+  if left > 0 and landing then
+    landing.surface.spill_item_stack{position = landing.position, stack = {name = job.item, count = left},
+                                     enable_looted = true, force = landing.force, allow_belts = false}
+  end
+end
+
 local function start(player, landing, other)
   if not (landing.valid and other.valid) or busy(landing) or busy(other) or linked(landing, other) then return end
   local need = cable_needed(landing, other)
@@ -119,7 +131,8 @@ local function start(player, landing, other)
   local line = rendering.draw_line{color = {0.3, 0.9, 0.8, 0.8}, width = 3, from = landing, to = landing,
                                    surface = landing.surface, dash_length = 1, gap_length = 0.5}
   data().jobs[#data().jobs + 1] = {a = landing, b = other, start = game.tick,
-                                   finish = game.tick + laying_ticks(landing, other), line = line}
+                                   finish = game.tick + laying_ticks(landing, other), line = line,
+                                   item = cable_item, count = need}
   player.print({"ff-cable.started", math.floor(distance(landing, other)), need, format_time(laying_ticks(landing, other)), cable_item})
 end
 
@@ -129,6 +142,7 @@ local function update()
     local job = jobs[i]
     if not (job.a.valid and job.b.valid) then
       if job.line and job.line.valid then job.line.destroy() end
+      refund(job)
       table.remove(jobs, i)
     elseif game.tick >= job.finish then
       if job.line and job.line.valid then job.line.destroy() end

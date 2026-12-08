@@ -17,8 +17,9 @@ end
 local function update()
   local setting = settings.global["ff-living-reefers"]
   if not (setting and setting.value) then return end
-  storage.ff_reefer_hunger = storage.ff_reefer_hunger or {}
-  local hunger = storage.ff_reefer_hunger
+  local old_hunger = storage.ff_reefer_hunger or {}
+  local hunger = {}  -- rebuilt every check: wagons that are gone or hold no reefers are forgotten
+  storage.ff_reefer_hunger = hunger
   for _, train in pairs(game.train_manager.get_trains{}) do
     for _, wagon in pairs(train.cargo_wagons) do
       local inventory = wagon.get_inventory(defines.inventory.cargo_wagon)
@@ -29,7 +30,7 @@ local function update()
           if is_reefer(stack) then reefers[#reefers + 1] = stack end
         end
         if #reefers > 0 then
-          local need = (hunger[wagon.unit_number] or 0) + #reefers * CHECK / NUTRIENT_TICKS
+          local need = (old_hunger[wagon.unit_number] or 0) + #reefers * CHECK / NUTRIENT_TICKS
           local whole = math.floor(need)
           local fed = true
           local available = 0

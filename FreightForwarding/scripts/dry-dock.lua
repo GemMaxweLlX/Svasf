@@ -51,6 +51,16 @@ end
 ---------------------------------------------------------------------------------------------------
 -- Swap
 
+--- Put items into the dock; what doesn't fit is spilled on the ground next to it, never lost
+local function stash(dock, stack)
+  local inventory = dock.get_inventory(defines.inventory.chest)
+  local inserted = inventory.insert(stack)
+  if inserted < stack.count then
+    dock.surface.spill_item_stack{position = dock.position, stack = {name = stack.name, count = stack.count - inserted,
+                                  quality = stack.quality}, enable_looted = true, force = dock.force, allow_belts = false}
+  end
+end
+
 local function orientation_to_direction(orientation)
   return math.floor(orientation * 16 + 0.5) % 16
 end
@@ -95,10 +105,10 @@ local function swap(dock, train, target)
                                     quality = quality, raise_built = true, create_build_effect_smoke = false}
   if not new then
     -- could not place it: put the old ship back as an item, keep the new one and the cargo in the dock
-    inventory.insert{name = target, count = 1}
-    inventory.insert{name = old_name, count = 1, quality = quality}
-    for _, stack in pairs(cargo) do inventory.insert(stack) end
-    for _, stack in pairs(fuel) do inventory.insert(stack) end
+    stash(dock, {name = target, count = 1})
+    stash(dock, {name = old_name, count = 1, quality = quality})
+    for _, stack in pairs(cargo) do stash(dock, stack) end
+    for _, stack in pairs(fuel) do stash(dock, stack) end
     return false
   end
   new.health = new.max_health * health
@@ -106,7 +116,7 @@ local function swap(dock, train, target)
   for _, stack in pairs(cargo) do
     local inserted = new_hold and new_hold.insert(stack) or 0
     if inserted < stack.count then
-      inventory.insert{name = stack.name, count = stack.count - inserted, quality = stack.quality}
+      stash(dock, {name = stack.name, count = stack.count - inserted, quality = stack.quality})
     end
   end
   for fluid, amount in pairs(fluids) do new.insert_fluid{name = fluid, amount = amount} end
@@ -116,15 +126,15 @@ local function swap(dock, train, target)
       local fuel_inventory = carriage.get_fuel_inventory()
       for _, stack in pairs(fuel) do
         local inserted = fuel_inventory and fuel_inventory.insert(stack) or 0
-        if inserted < stack.count then inventory.insert{name = stack.name, count = stack.count - inserted, quality = stack.quality} end
+        if inserted < stack.count then stash(dock, {name = stack.name, count = stack.count - inserted, quality = stack.quality}) end
       end
       fuel = {}
     end
   end
-  for _, stack in pairs(fuel) do inventory.insert(stack) end
+  for _, stack in pairs(fuel) do stash(dock, stack) end
   if schedule then pcall(function() new_train.schedule = schedule end) end
   new_train.manual_mode = manual
-  inventory.insert{name = old_name, count = 1, quality = quality}
+  stash(dock, {name = old_name, count = 1, quality = quality})
   force.print({"ff-dock.swapped", {"entity-name." .. old_name}, {"entity-name." .. target},
                string.format("[gps=%d,%d,%s]", math.floor(position.x), math.floor(position.y), surface.name)})
   return true

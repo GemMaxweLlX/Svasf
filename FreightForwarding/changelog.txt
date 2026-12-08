@@ -177,6 +177,10 @@ Date: 7 November 2026
     - Freight Forwarding main menu simulations are disabled until they are re-recorded in 2.x
   Bugfixes:
     - Milestones presets now also work in the mod portal build (FreightForwarding-continued)
+    - Dry dock: cargo, fuel or the old ship that don't fit into a full dock are put on the ground instead of being lost
+    - Subsea cable and pipeline: removing a landing while laying gives back the cable or segments not yet laid
+    - Delivery permits no longer stop working after a force is merged or deleted
+    - Freight contracts are only checked for forces that researched them; living reefers forget removed wagons
     - The Archipelago scenario is no longer listed as excluded from the mod package
   Locale:
     - Catalan, Swedish and Czech translations from the original mod

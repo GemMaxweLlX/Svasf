@@ -149,6 +149,10 @@ local function tick_posts()
   if #list == 0 or not storage.ff_permits then return end
   for force_index, records in pairs(storage.ff_permits) do
     local force = game.forces[force_index]
+    if not (force and force.valid) then
+      storage.ff_permits[force_index] = nil  -- the force was merged or deleted
+      goto next_force
+    end
     for _, permit in pairs(list) do
       local record = records[permit.permit]
       local post = record and record.post
@@ -199,6 +203,7 @@ local function tick_posts()
         end
       end
     end
+    ::next_force::
   end
 end
 
