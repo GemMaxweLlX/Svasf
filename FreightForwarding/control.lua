@@ -41,4 +41,5 @@ handler.add_libraries {
   require "scripts.dry-dock",
   require "scripts.dredger-planner",
   require "scripts.delivery-permits",
+  require "scripts.island-orders",
 }

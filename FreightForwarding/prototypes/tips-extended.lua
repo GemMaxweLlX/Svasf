@@ -21,6 +21,7 @@ local TIPS = {
   {"ff-ext-dry-dock", "[item=ff-dry-dock]", "ff-dry-dock"},
   {"ff-ext-exchange", "[item=ff-caravan-exchange]", "ff-caravan-exchange"},
   {"ff-ext-great-caravan", "[item=ff-freight-consignment]", "ff-freight-consignment"},
+  {"ff-ext-island-orders", "[entity=ff-island-post]", "ic-container"},
 }
 
 local tips = {}

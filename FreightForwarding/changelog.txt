@@ -135,6 +135,9 @@ Date: 7 November 2026
     - Cargo sensor: a combinator next to a train stop or port that outputs the unpacked contents of the containers in
       the stopped train or ship (tank containers as fluids), the number of containers and how full the cargo slots are
     - Caravan exchange: a trading post that exchanges containers of basic goods at drifting prices (10% fee)
+    - Island orders (transport science): settlements on other islands of Nauvis order containers of goods you can
+      already pack, one order at a time, with a deadline; they pay half as much again in containers of raw resources
+      that have to be shipped home. Every fulfilled order is a bit bigger and further away
     - Great Caravan (Space Age): every few hours a giant contract with a unique permanent reward; caravan blueprints at
       reputation 2, 4 and 6 (cheaper container, cheaper freight consignment, halved exchange fee)
     - Routes panel: a shortcut bar button listing all trains and ships with their state, station, time, fill and cargo
