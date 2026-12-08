@@ -30,6 +30,7 @@ handler.add_libraries {
   require "scripts.warning",
   require "scripts.map-tags",
   require "scripts.ship-hazards",
+  require "scripts.sea-events",
   require "scripts.spoilage-sensor",
   require "scripts.freight-contract",
   require "scripts.sea-power",
