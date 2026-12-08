@@ -46,6 +46,8 @@ def load(folder, problems, lang):
                     problems.append(f"{lang}/{name}:{number}: line is neither a section nor key=value")
                     continue
                 key, value = line.split("=", 1)
+                if value.startswith(key + "="):
+                    problems.append(f"{lang}/{name}:{number}: {key}: the value repeats the key")
                 full = section + "." + key
                 if full in keys:
                     problems.append(f"{lang}/{name}:{number}: {full} is defined twice")
